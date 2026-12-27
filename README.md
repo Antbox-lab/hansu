@@ -237,6 +237,16 @@ Two backends produce the same bits:
 
 On a 4-core machine, the C backend encodes a 512² flat-graphic page in a few hundred milliseconds and decodes it in tens of milliseconds; the pure-Python backend is roughly one to two orders of magnitude slower. Actual time depends on the chosen route and the image content. The test suite checks bit-exactness between the two backends, not speed.
 
+## Sample results
+
+Rate-distortion behaviour on 18 self-made synthetic UI samples (predictive route, own quality levels; PSNR is MSE-based; this is not a cross-format comparison):
+
+![Rate-distortion behaviour on 18 self-made UI samples: median overlaid on the per-sample curves, PSNR in dB on a byte-size log axis.](assets/rd-behavior.svg)
+
+Original vs reconstructed on three self-made synthetic families at near-lossless q1 (blocks 61.9 dB, icons 69.6 dB, grad 99.0 dB). The icons row still shows a few small element offsets after reconstruction; this codec is strongest on flat blocks and weak on noise and anti-aliased text.
+
+![Original vs reconstructed near-lossless samples for blocks, icons and grad, each row labelled with its PSNR.](assets/sample-compare.png)
+
 ## Format
 
 HS2 v5: reversible YCoCg-R, a per-channel 250-context arithmetic coder, palette

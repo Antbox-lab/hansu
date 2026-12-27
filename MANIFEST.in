@@ -4,4 +4,5 @@ include CHANGELOG.md
 include pyproject.toml
 recursive-include tests *.py
 recursive-include assets *.svg
+recursive-include assets *.png
 global-exclude __pycache__ *.pyc *.pyo
