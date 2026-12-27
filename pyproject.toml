@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hansu"
+version = "0.3.1"
+description = "A structural image codec (HS2) with topology signatures and an image-similarity index"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "ANTBOX LAB 知 & 珩" }]
+keywords = ["image", "compression", "codec", "arithmetic-coding", "palette", "topology"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Multimedia :: Graphics :: Graphics Conversion",
+]
+dependencies = ["numpy>=1.21", "pillow>=9.0"]
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+
+[project.scripts]
+hansu = "hansu.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Antbox-lab/hansu"
+Repository = "https://github.com/Antbox-lab/hansu"
+Issues = "https://github.com/Antbox-lab/hansu/issues"
+Changelog = "https://github.com/Antbox-lab/hansu/blob/main/CHANGELOG.md"
+PyPI = "https://pypi.org/project/hansu/"
+
+[tool.setuptools]
+packages = ["hansu"]
+
+[tool.setuptools.package-data]
+hansu = ["_hs_ac.c"]
+
+[tool.pytest.ini_options]
+markers = ["slow: long-running cross-backend checks"]

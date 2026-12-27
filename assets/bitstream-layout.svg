@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Header row: 10 fixed fields, 22 bytes -->
+  <g font-size="11" fill="#0f172a">
+    <rect x="30"  y="50" width="86" height="70" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+    <text x="73"  y="80" text-anchor="middle" font-weight="600">MAGIC</text>
+    <text x="73"  y="100" text-anchor="middle" font-size="10" fill="#475569">"HS2\0"</text>
+
+    <rect x="124" y="50" width="86" height="70" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+    <text x="167" y="80" text-anchor="middle" font-weight="600">VER</text>
+    <text x="167" y="100" text-anchor="middle" font-size="10" fill="#475569">u8 = 5</text>
+
+    <rect x="218" y="50" width="86" height="70" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+    <text x="261" y="80" text-anchor="middle" font-weight="600">flags</text>
+    <text x="261" y="100" text-anchor="middle" font-size="10" fill="#475569">bitmask u8</text>
+
+    <rect x="312" y="50" width="86" height="70" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+    <text x="355" y="80" text-anchor="middle" font-weight="600">width</text>
+    <text x="355" y="100" text-anchor="middle" font-size="10" fill="#475569">u16</text>
+
+    <rect x="406" y="50" width="86" height="70" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+    <text x="449" y="80" text-anchor="middle" font-weight="600">height</text>
+    <text x="449" y="100" text-anchor="middle" font-size="10" fill="#475569">u16</text>
+
+    <rect x="500" y="50" width="86" height="70" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+    <text x="543" y="80" text-anchor="middle" font-weight="600">qy</text>
+    <text x="543" y="100" text-anchor="middle" font-size="10" fill="#475569">u8</text>
+
+    <rect x="594" y="50" width="86" height="70" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+    <text x="637" y="80" text-anchor="middle" font-weight="600">qc</text>
+    <text x="637" y="100" text-anchor="middle" font-size="10" fill="#475569">u8</text>
+
+    <rect x="688" y="50" width="86" height="70" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+    <text x="731" y="80" text-anchor="middle" font-weight="600">mns</text>
+    <text x="731" y="100" text-anchor="middle" font-size="10" fill="#475569">int16 ×3</text>
+
+    <rect x="782" y="50" width="86" height="70" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+    <text x="825" y="80" text-anchor="middle" font-weight="600">sc</text>
+    <text x="825" y="100" text-anchor="middle" font-size="10" fill="#475569">u8 ×3</text>
+
+    <rect x="876" y="50" width="64" height="70" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+    <text x="908" y="80" text-anchor="middle" font-weight="600">mode</text>
+    <text x="908" y="100" text-anchor="middle" font-size="10" fill="#475569">u8</text>
+  </g>
+
+  <!-- offset axis -->
+  <g font-size="10" fill="#64748b" text-anchor="middle">
+    <text x="73"  y="138">0</text>
+    <text x="167" y="138">4</text>
+    <text x="261" y="138">5</text>
+    <text x="355" y="138">6</text>
+    <text x="449" y="138">8</text>
+    <text x="543" y="138">10</text>
+    <text x="637" y="138">11</text>
+    <text x="731" y="138">12</text>
+    <text x="825" y="138">18</text>
+    <text x="908" y="138">21</text>
+  </g>
+
+  <!-- body + CRC -->
+  <rect x="30" y="170" width="720" height="70" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="390" y="200" text-anchor="middle" font-size="13" font-weight="600" fill="#1e3a8a">body</text>
+  <text x="390" y="222" text-anchor="middle" font-size="11" fill="#1e40af">predictive / palette / banded blobs / tile data · starts at offset 22</text>
+
+  <rect x="770" y="170" width="170" height="70" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="855" y="200" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">CRC32</text>
+  <text x="855" y="222" text-anchor="middle" font-size="11" fill="#475569">u32, last 4 bytes</text>
+
+  <!-- flags legend -->
+  <text x="30" y="278" font-size="12" fill="#475569">flags: F_ALPHA = 1 · F_CRC = 4 · F_BANDED = 8 · F_TILE = 16</text>
+  <text x="30" y="300" font-size="11" fill="#64748b">Banded and tile variants reuse the same header prefix with route-specific fields; layout shown for the whole-image route.</text>
+</svg>

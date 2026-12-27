@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Image -->
+  <rect x="30" y="130" width="150" height="90" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="105" y="168" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">Image</text>
+  <text x="105" y="190" text-anchor="middle" font-size="12" fill="#475569">query or library item</text>
+
+  <!-- Signature -->
+  <rect x="250" y="70" width="250" height="210" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="375" y="98" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">signature(img)</text>
+  <text x="270" y="126" font-size="12" fill="#475569">· size, colours, palette top-16</text>
+  <text x="270" y="150" font-size="12" fill="#475569">· flat_ratio, edge_density</text>
+  <text x="270" y="174" font-size="12" fill="#475569">· period_x, period_y</text>
+  <text x="270" y="198" font-size="12" fill="#475569">· gray_entropy, family</text>
+  <text x="270" y="222" font-size="12" fill="#475569">· codec: bytes, psnr, route, version</text>
+  <text x="270" y="256" font-size="11" fill="#64748b">structure, not a content hash</text>
+
+  <!-- Vector -->
+  <rect x="550" y="130" width="170" height="90" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="635" y="158" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">5-d vector</text>
+  <text x="635" y="182" text-anchor="middle" font-size="11" fill="#475569">colours, flat, edge,</text>
+  <text x="635" y="200" text-anchor="middle" font-size="11" fill="#475569">period, entropy</text>
+
+  <!-- Library -->
+  <rect x="770" y="60" width="160" height="120" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="850" y="88" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">Signature library</text>
+  <text x="850" y="112" text-anchor="middle" font-size="12" fill="#475569">stored entries</text>
+  <text x="850" y="136" text-anchor="middle" font-size="12" fill="#475569">(`hansu lib`)</text>
+
+  <!-- Query / distance -->
+  <rect x="770" y="210" width="160" height="90" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="850" y="242" text-anchor="middle" font-size="13" font-weight="600" fill="#1e3a8a">distance(a, b)</text>
+  <text x="850" y="266" text-anchor="middle" font-size="11" fill="#1e40af">weighted Euclidean, nearest</text>
+  <text x="850" y="284" text-anchor="middle" font-size="11" fill="#1e40af">(`hansu query`)</text>
+
+  <!-- Arrows -->
+  <line x1="180" y1="175" x2="248" y2="175" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow2)"/>
+  <line x1="500" y1="175" x2="548" y2="175" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow2)"/>
+  <line x1="720" y1="175" x2="768" y2="120" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow2)"/>
+  <line x1="720" y1="175" x2="768" y2="245" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow2)"/>
+  <line x1="850" y1="180" x2="850" y2="208" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow2)"/>
+</svg>

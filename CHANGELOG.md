@@ -1,0 +1,108 @@
+# Changelog
+
+All sizes in bytes unless noted. Measurements are from this machine, not carried
+over from an earlier revision; the command that produced each one is named where
+it matters.
+
+## 0.3.1 — 2026-12-21
+
+### Fixed — tile route could emit an undecodable stream
+
+For images whose **whole-image colour count is between 257 and 65535** while every
+individual tile stays at or under 256 colours, the tile route produced a stream
+that could not be decoded, while reporting a reconstruction equal to the input.
+
+Two causes, both u8 capacity:
+
+- `codec._tile_body` wrote the per-group colour table with `g.astype(np.uint8)`,
+  where `g` holds *global* colour ids — ids past 255 wrapped.
+- `tilepal.index_plane` built its lookup with `np.arange(gl.size, dtype=np.uint8)`,
+  same wrap.
+
+`tilepal.plan()` limited colour count per tile and per group, but never for the
+image as a whole — it only rejected `> 65535`, which is the `u16` limit of the
+`KG` field, not the `u8` limit that the index plane actually has.
+
+Reproduction (see `tests/test_hansu_030.py::test_tile_rejected_when_global_colors_exceed_256`):
+a 128×128 image in sixteen 32×32 tiles, twenty non-overlapping colours per tile,
+320 colours total. Before the fix `encode_tiled` returned 11 554 B, its `rec`
+equalled the input, and `codec.decode` raised
+`struct.error: unpack requires a buffer of 4 bytes`.
+
+```python
+# hansu/tilepal.py, end of plan()
+if allk.size > kmax:        # was: > 65535
+    return None
+```
+
+```python
+# hansu/codec.py, encode_tiled()
+sp = TP.force_single(gp)
+if sp is not None:          # force_single can now return None
+    plans.append(sp)
+```
+
+### Changed
+
+- `Development Status` raised from `3 - Alpha` to `4 - Beta`.
+- `Project-URL: Homepage` points at the repository instead of the PyPI page;
+  `Repository`, `Issues`, `Changelog` and `PyPI` added.
+- Python 3.9–3.12 listed individually in classifiers.
+- Removed a dead `... if False else None` expression in `codec.encode()` (no
+  behaviour change).
+
+### Added
+
+- `tests/test_hansu_030.py` — 41 tests written against 0.3.0's actual API
+  (40 pass, 1 `xfail`). Runtime 10.1 s.
+  The 0.2.0 suite is not a valid acceptance test for this line: it exercises
+  `vector2`, `features()` and `target_db`, all of which 0.3.0 removed, so it
+  reports 11 failures by construction.
+- Regression cover for the tile colour-count boundary, in both directions:
+  the stream must be refused above 256 colours, and every stream that *is*
+  accepted must decode back to the reconstruction the encoder reported.
+- `tests/test_hansu_030.py::test_legacy_mode3_tile_branch_is_broken` — `xfail(strict=True)`.
+  `codec.decode()`'s `mode == 3` branch passes 5 arguments to `_decode_tiled`,
+  which takes 7. The branch predates the `F_TILE` flag and is unreachable in
+  0.3.x, since `_pack_tiled` only ever sets `F_TILE`. Pinned so a future edit
+  does not mistake it for a live path.
+
+### Documentation
+
+- README's first size table still carried the 0.1.1 numbers (65/370/51/104/645/
+  128/98/238/86 B) and contradicted the 0.1.1→0.3.0 table ten lines below it,
+  which already listed 286/426/196/60/99 B for the same images. The column is
+  now re-measured; the WebP-LL column is inherited and marked as unverified.
+
+### Known limitations, not fixed here
+
+- The period detector is blind to fully symmetric checkerboards: both row and
+  column projections are constant, `_period` returns 0 because `std < 3.0`, and
+  the image is classified `sparse-graphic` rather than `checker`. The family
+  rule itself is correct — the failure is in period detection. Covered by
+  `test_period_detector_is_blind_on_symmetric_checker`.
+- The C backend (`_hs_ac.c`) ships as source; the compiled shared object is not
+  packaged. Run `python -m hansu.build_c` when a C compiler is present, otherwise
+  the package runs the pure-Python reference backend (`hansu info` shows
+  `C available: False` until that build step runs). The C path was built and
+  exercised on this release candidate: the two backends agree pixel for pixel in
+  the test suite. Timing varies by machine and route; the README reports orders of
+  magnitude rather than guaranteed numbers.
+- A standalone format specification document is not part of this source tree.
+  This release does not claim spec completeness; the codec layout is mirrored
+  between `codec.py` (encoder) and `standalone.py` (decoder), and the two
+  agree bit-for-bit in the test suite.
+
+## 0.3.0
+
+- Tile-local palettes (`tilepal.py`) and 2-D index-plane context (`idx2d.py`).
+- `signature(probe=True)` embeds the codec result, so a library entry no longer
+  needs encoding fields assembled from outside.
+- CLI with seven subcommands: `sign` / `lib` / `query` / `encode` / `decode` /
+  `bench` / `info`. `lib` and `query` subsume the standalone topology ledger.
+- Removed `target_db` / `generations` / `fast` from `encode_auto`, and `vector2` /
+  `features()` from `topology`. Speed on the 39-test suite went from over 300 s
+  to 104 s; small structural images got smaller (`ui` 238 → 196 B,
+  `shot_icons` 2 418 → 1 733 B, `circles` 645 → 426 B).
+  The cost is explicit: quality-targeted encoding is gone, and photographs can no
+  longer be driven to 40.7 dB the way 0.2.0 could.

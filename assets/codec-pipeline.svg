@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Input -->
+  <rect x="30" y="210" width="150" height="90" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="105" y="248" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">Input image</text>
+  <text x="105" y="270" text-anchor="middle" font-size="12" fill="#475569">H×W×3 or ×4 uint8</text>
+
+  <!-- Encoder routes -->
+  <rect x="260" y="40" width="240" height="74" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="380" y="66" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">Predictive route</text>
+  <text x="380" y="88" text-anchor="middle" font-size="12" fill="#475569">YCoCg-R · MED · 250-ctx AC</text>
+
+  <rect x="260" y="132" width="240" height="74" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="380" y="158" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">Palette route</text>
+  <text x="380" y="180" text-anchor="middle" font-size="12" fill="#475569">few-colour global colour table</text>
+
+  <rect x="260" y="224" width="240" height="74" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="380" y="250" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">Banded route</text>
+  <text x="380" y="272" text-anchor="middle" font-size="12" fill="#475569">k blobs, parallel decode</text>
+
+  <rect x="260" y="316" width="240" height="74" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="380" y="342" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">Tile-palette route</text>
+  <text x="380" y="364" text-anchor="middle" font-size="12" fill="#475569">local palettes + 2-D index context</text>
+
+  <!-- smallest-of -->
+  <rect x="560" y="150" width="170" height="90" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="645" y="188" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">smallest-of</text>
+  <text x="645" y="210" text-anchor="middle" font-size="12" fill="#475569">minimum bytes</text>
+
+  <!-- Stream -->
+  <rect x="560" y="280" width="170" height="80" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="645" y="312" text-anchor="middle" font-size="13" font-weight="600" fill="#1e3a8a">HS2 v5 bitstream</text>
+  <text x="645" y="334" text-anchor="middle" font-size="12" fill="#1e40af">header · body · CRC32</text>
+
+  <!-- Decoders -->
+  <rect x="780" y="150" width="150" height="80" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="855" y="182" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">Native decoder</text>
+  <text x="855" y="204" text-anchor="middle" font-size="12" fill="#475569">codec.decode</text>
+
+  <rect x="780" y="260" width="150" height="80" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="855" y="292" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">Reference decoder</text>
+  <text x="855" y="306" text-anchor="middle" font-size="12" fill="#475569">standalone</text>
+  <text x="855" y="322" text-anchor="middle" font-size="12" fill="#475569">decode_reference</text>
+
+  <!-- Reconstruction -->
+  <rect x="780" y="380" width="150" height="70" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="855" y="408" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">Reconstructed</text>
+  <text x="855" y="428" text-anchor="middle" font-size="12" fill="#475569">pixel-for-pixel agreement</text>
+
+  <!-- Arrows: input to routes -->
+  <line x1="180" y1="255" x2="258" y2="77" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="180" y1="255" x2="258" y2="169" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="180" y1="255" x2="258" y2="261" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="180" y1="255" x2="258" y2="353" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Routes to smallest-of -->
+  <line x1="500" y1="77" x2="558" y2="180" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="500" y1="169" x2="558" y2="185" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="500" y1="261" x2="558" y2="195" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="500" y1="353" x2="558" y2="210" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- smallest-of to stream -->
+  <line x1="645" y1="240" x2="645" y2="278" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- stream to decoders -->
+  <line x1="730" y1="300" x2="778" y2="190" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="730" y1="320" x2="778" y2="300" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- decoders to reconstruction -->
+  <line x1="855" y1="230" x2="855" y2="378" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="855" y1="340" x2="855" y2="378" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Backend note -->
+  <text x="30" y="478" font-size="12" fill="#475569">Arithmetic coding backend: optional C (`_hs_ac.c`), falls back to the pure-Python reference; both backends produce the same bits.</text>
+</svg>
