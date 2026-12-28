@@ -4,6 +4,17 @@ All sizes in bytes unless noted. Measurements are from this machine, not carried
 over from an earlier revision; the command that produced each one is named where
 it matters.
 
+## Documentation pass — 2026-12-28
+
+Codec untouched; every size unchanged. Where things went:
+
+- **Comparison tables left the README.** The WebP-LL column and both ratio columns now live in [`BENCHMARK.md`](BENCHMARK.md), together with the conditions (2026-12-21, one machine, one Pillow build, version unrecorded) and the fact that the test images are not shipped — so those columns cannot be re-derived from this repository. The README lists hansu sizes only.
+- **Corrections condensed.** The noise entry (0.84× → 1.19×) and the q16-vs-q35 comparison are one bullet each in the README's "Not for" list; the long form, with what each ratio does and does not mean, is in `BENCHMARK.md`.
+- **Topology claim narrowed** to "preliminary separation on 16 synthetic families", with an explicit statement that no recall / precision was measured on a real library.
+- **`Reproduce` split** `hansu bench` (a CLI subcommand) from the benchmark scripts behind `BENCHMARK.md` (not shipped).
+- **Bit-exactness qualified**: one platform, one compiler, round-trip agreement — not a cross-platform or cross-compiler guarantee.
+- **CI added**: `.github/workflows/tests.yml` runs the suite on Python 3.9 and 3.12; the badge is on the README.
+
 ## 0.3.1 — 2026-12-21
 
 ### Fixed — tile route could emit an undecodable stream
