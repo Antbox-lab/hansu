@@ -1,0 +1,364 @@
+{
+ "noise|radial|8": [
+  0.319,
+  0.354,
+  0.32,
+  0.359,
+  0.033,
+  0.464
+ ],
+ "noise|radial|8|reject": [],
+ "noise|radial|4": [
+  0.451,
+  0.446,
+  0.398,
+  0.48,
+  0.758,
+  0.395
+ ],
+ "noise|radial|4|reject": [],
+ "noise|radial|2": [
+  0.451,
+  0.453,
+  0.438,
+  0.454,
+  0.354,
+  0.514
+ ],
+ "noise|radial|2|reject": [],
+ "noise|stripes-x|8": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "noise|stripes-x|8|reject": [],
+ "noise|stripes-x|4": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "noise|stripes-x|4|reject": [],
+ "noise|stripes-x|2": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "noise|stripes-x|2|reject": [],
+ "noise|sine-x|8": [
+  0.06,
+  0.046,
+  0.041,
+  0.109,
+  0.021,
+  0.629
+ ],
+ "noise|sine-x|8|reject": [],
+ "noise|sine-x|4": [
+  1.621,
+  1.621,
+  1.641,
+  1.659,
+  1.63,
+  1.485
+ ],
+ "noise|sine-x|4|reject": [],
+ "noise|sine-x|2": [
+  2.689,
+  2.7,
+  2.665,
+  2.747,
+  2.818,
+  2.995
+ ],
+ "noise|sine-x|2|reject": [],
+ "noise|grad-x|8": [
+  0.0,
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "noise|grad-x|8|reject": [
+  2,
+  5,
+  10,
+  20,
+  40
+ ],
+ "noise|grad-x|4": [
+  0.0,
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "noise|grad-x|4|reject": [
+  2,
+  5,
+  10,
+  20,
+  40
+ ],
+ "noise|grad-x|2": [
+  0.0,
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "noise|grad-x|2|reject": [
+  2,
+  5,
+  10,
+  20,
+  40
+ ],
+ "blur|radial|8": [
+  0.319,
+  0.319,
+  0.319,
+  0.316,
+  0.291,
+  0.185
+ ],
+ "blur|radial|8|reject": [],
+ "blur|radial|4": [
+  0.451,
+  0.393,
+  0.296,
+  0.249,
+  0.225,
+  0.165
+ ],
+ "blur|radial|4|reject": [],
+ "blur|radial|2": [
+  0.451,
+  0.397,
+  0.288,
+  0.246,
+  0.2,
+  0.101
+ ],
+ "blur|radial|2|reject": [],
+ "blur|stripes-x|8": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "blur|stripes-x|8|reject": [],
+ "blur|stripes-x|4": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "blur|stripes-x|4|reject": [],
+ "blur|stripes-x|2": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "blur|stripes-x|2|reject": [],
+ "blur|sine-x|8": [
+  0.06,
+  0.06,
+  0.071,
+  0.251,
+  0.622,
+  1.355
+ ],
+ "blur|sine-x|8|reject": [],
+ "blur|sine-x|4": [
+  1.621,
+  1.583,
+  1.468,
+  1.234,
+  0.938,
+  0.289
+ ],
+ "blur|sine-x|4|reject": [],
+ "blur|sine-x|2": [
+  2.689,
+  2.721,
+  2.835,
+  3.033,
+  3.277,
+  4.04
+ ],
+ "blur|sine-x|2|reject": [],
+ "blur|grad-x|8": [
+  0.0,
+  0.0,
+  0.0,
+  null,
+  null,
+  null
+ ],
+ "blur|grad-x|8|reject": [
+  1.5,
+  2.0,
+  3.0
+ ],
+ "blur|grad-x|4": [
+  0.0,
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "blur|grad-x|4|reject": [
+  0.5,
+  1.0,
+  1.5,
+  2.0,
+  3.0
+ ],
+ "blur|grad-x|2": [
+  0.0,
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "blur|grad-x|2|reject": [
+  0.5,
+  1.0,
+  1.5,
+  2.0,
+  3.0
+ ],
+ "jpeg|radial|8": [
+  0.322,
+  0.359,
+  0.421,
+  0.286,
+  0.336
+ ],
+ "jpeg|radial|8|reject": [],
+ "jpeg|radial|4": [
+  0.439,
+  0.376,
+  0.352,
+  0.354,
+  0.348
+ ],
+ "jpeg|radial|4|reject": [],
+ "jpeg|radial|2": [
+  0.451,
+  0.441,
+  0.406,
+  0.39,
+  0.335
+ ],
+ "jpeg|radial|2|reject": [],
+ "jpeg|stripes-x|8": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "jpeg|stripes-x|8|reject": [],
+ "jpeg|stripes-x|4": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "jpeg|stripes-x|4|reject": [],
+ "jpeg|stripes-x|2": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "jpeg|stripes-x|2|reject": [],
+ "jpeg|sine-x|8": [
+  0.076,
+  0.118,
+  0.028,
+  0.2,
+  0.092
+ ],
+ "jpeg|sine-x|8|reject": [],
+ "jpeg|sine-x|4": [
+  1.7,
+  1.542,
+  1.693,
+  1.777,
+  1.062
+ ],
+ "jpeg|sine-x|4|reject": [],
+ "jpeg|sine-x|2": [
+  2.689,
+  2.676,
+  2.68,
+  2.094,
+  2.799
+ ],
+ "jpeg|sine-x|2|reject": [],
+ "jpeg|grad-x|8": [
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "jpeg|grad-x|8|reject": [
+  95,
+  85,
+  70,
+  50,
+  30
+ ],
+ "jpeg|grad-x|4": [
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "jpeg|grad-x|4|reject": [
+  95,
+  85,
+  70,
+  50,
+  30
+ ],
+ "jpeg|grad-x|2": [
+  0.0,
+  0.0,
+  null,
+  null,
+  null
+ ],
+ "jpeg|grad-x|2|reject": [
+  70,
+  50,
+  30
+ ]
+}

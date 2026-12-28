@@ -1,0 +1,119 @@
+{
+ "1": {
+  "combo": [
+   "radial",
+   "sine-x",
+   "grad-x"
+  ],
+  "readout": [
+   "R radial    rmax = 96.37",
+   "G sine-x    amp = 56.0, period = 79.9",
+   "B grad-x    lo/hi = 20/240"
+  ],
+  "psnr_db": 57.06
+ },
+ "2": {
+  "combo": [
+   "stripes-x",
+   "radial",
+   "sine-y"
+  ],
+  "readout": [
+   "R stripes-x period/on = 40.0/22",
+   "G radial    rmax = 96.37",
+   "B sine-y    amp = 43.8, period = 64.5"
+  ],
+  "psnr_db": 48.19
+ },
+ "3": {
+  "combo": [
+   "checker",
+   "grad-y",
+   "sine-x"
+  ],
+  "readout": [
+   "R checker   只认族",
+   "G grad-y    lo/hi = 40/220",
+   "B sine-x    amp = 56.0, period = 79.9"
+  ],
+  "psnr_db": null
+ },
+ "4": {
+  "combo": [
+   "sine-x",
+   "stripes-y",
+   "radial"
+  ],
+  "readout": [
+   "R sine-x    amp = 56.0, period = 79.9",
+   "G stripes-y period/on = 32.0/18",
+   "B radial    rmax = 96.37"
+  ],
+  "psnr_db": 57.06
+ },
+ "5": {
+  "combo": [
+   "grad-x",
+   "checker",
+   "stripes-y"
+  ],
+  "readout": [
+   "R grad-x    lo/hi = 20/240",
+   "G checker   只认族",
+   "B stripes-y period/on = 32.0/18"
+  ],
+  "psnr_db": null
+ },
+ "6": {
+  "combo": [
+   "const",
+   "radial",
+   "sine-x"
+  ],
+  "readout": [
+   "R const     c = 120",
+   "G radial    rmax = 96.37",
+   "B sine-x    amp = 56.0, period = 79.9"
+  ],
+  "psnr_db": 57.06
+ },
+ "7": {
+  "combo": [
+   "radial",
+   "grad-y",
+   "stripes-x"
+  ],
+  "readout": [
+   "R radial    rmax = 96.37",
+   "G grad-y    lo/hi = 40/220",
+   "B stripes-x period/on = 40.0/22"
+  ],
+  "psnr_db": 58.27
+ },
+ "8": {
+  "combo": [
+   "sine-y",
+   "const",
+   "checker"
+  ],
+  "readout": [
+   "R sine-y    amp = 43.8, period = 64.5",
+   "G const     c = 120",
+   "B checker   只认族"
+  ],
+  "psnr_db": null
+ },
+ "9": {
+  "combo": [
+   "stripes-y",
+   "sine-x",
+   "grad-x"
+  ],
+  "readout": [
+   "R stripes-y period/on = 32.0/18",
+   "G sine-x    amp = 56.0, period = 79.9",
+   "B grad-x    lo/hi = 20/240"
+  ],
+  "psnr_db": 63.18
+ }
+}

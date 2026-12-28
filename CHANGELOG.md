@@ -4,6 +4,15 @@ All sizes in bytes unless noted. Measurements are from this machine, not carried
 over from an earlier revision; the command that produced each one is named where
 it matters.
 
+## Param readout demo — 2026-12-28
+
+Codec untouched; no package code changed. Added `demo/param-readout/`, a nine-family quantization readout on 256×256 grayscale test images: family, bit depth and exact parameters from the grid alone (no training, no model). It is the companion to `topology.py` — that answers *what does it look like*, this answers *what generated it, with what numbers*.
+
+- Twelve figures, seven readout json, thirteen scripts; `bash run_all.sh` regenerates them in ~20 s on 4 cores.
+- Family names are **not** unified with `topology.py`: four of nine coincide, three (`radial`, `sine-x/y`) have no counterpart. The mapping and the reason it stays unshared are in `demo/param-readout/FAMILY-MAP.md`.
+- Three boundary-check scripts are included without their outputs (real photographs are outside the nine families by design; the demo refuses rather than guesses).
+- Scope stated in the demo README: algorithm layer only, so its 100% figures are single-algorithm hit rates, not end-to-end codec metrics.
+
 ## Documentation pass — 2026-12-28
 
 Codec untouched; every size unchanged. Where things went:

@@ -1,0 +1,5 @@
+numpy>=1.24
+matplotlib>=3.7
+scipy>=1.10          # degrade.py：模糊用 gaussian_filter
+pillow>=10.0         # degrade.py：JPEG 往返
+scikit-image>=0.22   # real_images.py：真实图集（图不随包分发，运行时取自该包）

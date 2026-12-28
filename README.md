@@ -137,6 +137,10 @@ Original vs reconstructed on three synthetic families at near-lossless q1 (block
 
 ![Original vs reconstructed near-lossless samples for blocks, icons and grad, each row labelled with its PSNR.](assets/sample-compare.png)
 
+## Param readout demo
+
+`demo/param-readout/` reads the quantization grid back: given a 256×256 grayscale image from one of nine parametric families, it returns the family, the bit depth and the exact parameters (`radial` `rmax` to 0.32 px, `grad` integer pairs bit-exact at 2 bit). It is the companion question to `topology`: not *what does it look like* but *what generated it, and with what numbers*. Preview: [demo/param-readout/README.md](demo/param-readout/README.md).
+
 ## Format
 
 HS2 v5: reversible YCoCg-R, a per-channel 250-context arithmetic coder, palette and predictive routes, a banded variant, an alpha plane, and CRC32. The normative write-up is in preparation.
