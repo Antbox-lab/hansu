@@ -8,10 +8,10 @@ ANTBOX LAB 知 & 珩 丨 2026-12-27
 
 `hansu` (珩速) is an HS2 codec: MED-style prediction with a 250-context binary arithmetic coder, a palette route for few-colour images, banded streams for parallel / random-access decoding, and an RGBA path. Code is MIT; there is no separate text licence.
 
-Thirty-second check:
+Thirty-second check — from the repository, since there is no PyPI release yet:
 
 ```bash
-pip install hansu
+pip install "hansu @ git+https://github.com/Antbox-lab/hansu"
 python -c "import hansu,numpy as np; d,r=hansu.encode(np.zeros((64,64,3),np.uint8)); print(len(d),'bytes for a blank 64x64 RGB')"
 ```
 
@@ -51,10 +51,15 @@ The niche is narrow and real: flat graphics, icons, charts, UI, palette-like ima
 
 ## Install
 
+No PyPI release yet — install from the repository:
+
 ```bash
-pip install hansu                 # pure Python backend (slow, correct)
-python -m hansu.build_c           # optional: build the C backend
+pip install "hansu @ git+https://github.com/Antbox-lab/hansu"            # pure Python backend (slow, correct)
+pip install "hansu[test] @ git+https://github.com/Antbox-lab/hansu"      # plus pytest
+python -m hansu.build_c                                                  # optional: build the C backend
 ```
+
+When the package is published to PyPI under the name `hansu`, both lines become the same one-line `pip install hansu`. Until then the git line is the one that works.
 
 ## Use
 
@@ -64,8 +69,8 @@ from PIL import Image
 
 img = np.array(Image.open("shot.png").convert("RGB"))
 data, rec = hansu.encode(img, qy=16, qc=8)   # qy/qc = 1 → near-lossless
-img2 = hansu.decode(data)                     # native decoder
-img3 = hansu.decode_reference(data)           # independent decoder, same bytes
+img2 = hansu.decode(data)                    # native decoder
+img3 = hansu.decode_reference(data)          # independent decoder, same bytes
 ```
 
 CLI:
@@ -101,7 +106,7 @@ Distance is a weighted Euclidean metric over `[log2(colors)/16, flat_ratio, edge
 ## Reproduce
 
 ```bash
-pip install -e ".[test]"
+pip install "hansu[test] @ git+https://github.com/Antbox-lab/hansu"
 pytest tests/ -q
 ```
 
@@ -144,7 +149,7 @@ Code: MIT.
 
 ## Status
 
-`v0.3.1`, 2026-12-27. Beta; pre-release, not submitted to any standards body. No format specification document is part of this tree; the layout is mirrored between `codec.py` and `standalone.py` and the two agree bit-for-bit in the test suite.
+`v0.3.1`, 2026-12-27. Beta; pre-release, not submitted to any standards body. No format specification document is part of this tree; the layout is mirrored between `codec.py` and `standalone.py` and the two agree bit-for-bit in the test suite. **Not on PyPI**: the `PyPI` entry in `pyproject.toml` names the address intended for the release; install from git until that exists.
 
 What works: whole/banded encode, decode, alpha, CRC, palette and predictive routes, independent decoder, topology signatures, CLI, tests.
 What does not exist: HTTP service, bindings other than Python, a third-party implementation, a registered media type.
