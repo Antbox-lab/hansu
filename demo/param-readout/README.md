@@ -55,7 +55,7 @@ pip install -r requirements.txt     # numpy, matplotlib, scipy, pillow, scikit-i
 bash run_all.sh                     # twelve figures + seven json, ~25 s (4-core, single-threaded)
 ```
 
-`lib/h5_local.py` is the v21 estimator module, included as-is (read-only). Three scripts (`real_images.py`, `real_fit.py`, `color_real.py`) reproduce the boundary checks; their outputs are not committed.
+`lib/h5_local.py` is the estimator module, included as-is (read-only). Three scripts (`real_images.py`, `real_fit.py`, `color_real.py`) reproduce the boundary checks; their outputs are not committed.
 
 ## Family names
 
