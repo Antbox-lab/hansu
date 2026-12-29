@@ -51,7 +51,7 @@ The niche is narrow and real: flat graphics, icons, charts, UI, palette-like ima
 
 ## Install
 
-No PyPI release yet — install from the repository:
+No PyPI release yet — install from the repository. Python 3.10 or newer; the CI matrix runs 3.10 and 3.12:
 
 ```bash
 pip install "hansu @ git+https://github.com/Antbox-lab/hansu"            # pure Python backend (slow, correct)
