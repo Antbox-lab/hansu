@@ -4,6 +4,10 @@ All sizes in bytes unless noted. Measurements are from this machine, not carried
 over from an earlier revision; the command that produced each one is named where
 it matters.
 
+## README narrative — 2026-12-29
+
+- **Reordered for the results first.** A "What it does" summary table leads the README; the size table and sample results move up front. The measured boundaries move from a middle "Not for" list to a closing "Scope and boundaries" section. No number, condition, or boundary statement was removed — only the order and the prose.
+
 ## Param readout demo — 2026-12-28
 
 Codec untouched; no package code changed. Added `demo/param-readout/`, a nine-family quantization readout on 256×256 grayscale test images: family, bit depth and exact parameters from the grid alone (no training, no model). It is the companion to `topology.py` — that answers *what does it look like*, this answers *what generated it, with what numbers*.
