@@ -7,7 +7,7 @@ name = "hansu"
 version = "0.3.1"
 description = "A structural image codec (HS2) with topology signatures and an image-similarity index"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "ANTBOX LAB 知 & 珩" }]
 keywords = ["image", "compression", "codec", "arithmetic-coding", "palette", "topology"]
@@ -15,7 +15,6 @@ classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.9",
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
