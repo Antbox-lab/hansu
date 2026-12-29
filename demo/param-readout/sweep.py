@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""测评图二：参数扫掠（泛化到 CAND 之外）。
+"""测评图二：参数扫掠（泛化到候选集之外）。
 
-random_spec 只抽有限几档（rmax 80/100/115、period 24/40/48、amp 40/56…），
+内置样例只抽有限几档（rmax 80/100/115、period 24/40/48、amp 40/56…），
 这张图把每族的参数连续扫过去，看估计器在整段参数区间上是否都成立。
 
 七块：radial 的 rmax 与圆心偏移、stripes 的 period 与占空、sine 的 amp 与 period、
@@ -161,7 +161,7 @@ def main():
     ax.axis("off")
     txt = (
         "读法\n"
-        "· 每族参数在整段区间上扫，不是只抽 random_spec 那几个值\n"
+        "· 每族参数在整段区间上扫，不是只抽内置样例那几个值\n"
         "· 两条硬边界：\n"
         "  (b) 圆心被固定在画布中心（cx=cy=n/2）；\n"
         "      真实圆心一偏，误差跟着偏，d≥35 时 rmax 直接崩\n"
@@ -173,7 +173,7 @@ def main():
     )
     ax.text(0.0, 0.98, txt, va="top", ha="left", fontsize=10.5, linespacing=1.7)
 
-    fig.suptitle("珩速Ⅱ · 参数扫掠：估计器在 CAND 之外整段参数区间上的表现（8/4/2 bit）", fontsize=14)
+    fig.suptitle("珩速Ⅱ · 参数扫掠：估计器在候选集之外整段参数区间上的表现（8/4/2 bit）", fontsize=14)
     fig.tight_layout(rect=(0, 0, 1, 0.945))
     d = os.path.dirname(os.path.abspath(__file__))
     fig.savefig(os.path.join(d, "figs", "测评_参数扫掠.png"), dpi=140)

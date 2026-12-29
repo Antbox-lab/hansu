@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""公共装置：把 h5_local 的估计器接到合成图上（不依赖原工程的 fastlane 链路）。
+"""公共装置：把 h5_local 的估计器接到合成图上（不依赖外部流水线链路）。
 
 口径与 h5_local 一致：N=256，图像 uint8，radial bin 用 round(欧氏距离)，n=256。
 """
@@ -21,7 +21,7 @@ CNT = np.bincount(DIDX.ravel(), minlength=N).astype(np.float64)
 
 
 class Det:
-    """最小 det 替身：只提供估计器读的字段。"""
+    """最小替身：只提供估计器读的字段。"""
 
     def __init__(self, img):
         self.n = N

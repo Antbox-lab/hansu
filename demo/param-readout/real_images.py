@@ -91,7 +91,7 @@ def main():
             "per_family_nmse_db": {k: (None if v[0] is None else round(v[0], 2)) for k, v in pr.items()},
         }
 
-    # (c) 参照：九族合成图自重建（干净 8bit，各族取 random_spec 的典型规格）
+    # (c) 参照：九族合成图自重建（干净 8bit，各族取内置样例的典型规格）
     syn = {
         "const": {"r": "const", "c": 140},
         "grad-x": {"r": "grad", "axis": "x", "lo": 24, "hi": 232},
