@@ -1,4 +1,4 @@
-# 珩速Ⅱ · 灰度图参数反解（蛹 · v21）
+# 珩速Ⅱ · 灰度图参数反解
 
 ANTBOX LAB 知 & 珩 丨 2026-12-28
 
@@ -84,20 +84,21 @@ python3 -c "import common as C, h5_local as h5; sp={'r':'stripes','axis':'x','pe
 ## 五、目录
 
 ```
-珩速Ⅱ_作品集/
-├── README.md               # 这页
+param-readout/
+├── README.md               # 英文页
+├── README.zh.md            # 这页
 ├── MEASUREMENTS.md              # 全部读数：精度 / 标尺 / 速度 / 彩图 / 扫掠 / 退化（中文）
 ├── FAMILY-MAP.md                # 九族与 hansu 分类族名的对照
 ├── CHANGELOG.md            # 口径变化与订正
 ├── requirements.txt
 ├── run_all.sh
-├── lib/h5_local.py         # v21 原样（read-only，md5 e1a8446a…)
-├── common.py               # det 替身 + 合成语料 + 估计入口
+├── lib/h5_local.py         # 只读的估计器模块（原样保留）
+├── common.py               # 合成语料 + 估计入口
 ├── demo_grid9.py           # 示例：九族 × 五档位深
 ├── demo_images.py          # 示例：六族 × 三档位深
 ├── eval_families.py        # 全族精度测评
 ├── eval_radial.py          # radial 两种标尺口径对照
-├── sweep.py                # 参数扫掠（CAND 之外整段区间）
+├── sweep.py                # 参数扫掠（候选集之外整段区间）
 ├── degrade.py              # 退化边界（噪声 / 模糊 / JPEG）
 ├── degrade_shape.py        # 两种估计器对退化的相反性格（派生图，读上一支的 json）
 ├── arch_fig.py             # 架构图
@@ -119,7 +120,3 @@ python3 -c "import common as C, h5_local as h5; sp={'r':'stripes','axis':'x','pe
 - **本包只含反解算法层**：估计器 + 合成语料 + 测评脚本，不含压缩/解码流水线；这里的 100% 是单算法在该语料上的命中率。
 
 读数细节、扫掠区间与退化曲线都在 [MEASUREMENTS.md](MEASUREMENTS.md)；版本改动见 [CHANGELOG.md](CHANGELOG.md)。
-
----
-
-ANTBOX LAB · ZHIHENG
