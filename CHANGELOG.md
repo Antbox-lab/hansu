@@ -13,7 +13,8 @@ Codec untouched; every size unchanged. Where things went:
 - **Topology claim narrowed** to "preliminary separation on 16 synthetic families", with an explicit statement that no recall / precision was measured on a real library.
 - **`Reproduce` split** `hansu bench` (a CLI subcommand) from the benchmark scripts behind `BENCHMARK.md` (not shipped).
 - **Bit-exactness qualified**: one platform, one compiler, round-trip agreement — not a cross-platform or cross-compiler guarantee.
-- **CI added**: `.github/workflows/tests.yml` runs the suite on Python 3.9 and 3.12; the badge is on the README.
+- **CI added**: `.github/workflows/tests.yml` runs the suite on Python 3.10 and 3.12; the badge is on the README.
+- **Minimum Python raised to 3.10.** The 3.9 runner build is unavailable on the ubuntu-latest image, and 3.9 was never exercised in CI; the supported floor and the CI matrix now match at 3.10/3.12.
 
 ## 0.3.1 — 2026-12-21
 
