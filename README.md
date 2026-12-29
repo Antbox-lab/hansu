@@ -8,16 +8,22 @@ ANTBOX LAB 知 & 珩 丨 2026-12-27
 
 `hansu` (珩速) is an HS2 codec: MED-style prediction with a 250-context binary arithmetic coder, a palette route for few-colour images, banded streams for parallel / random-access decoding, and an RGBA path. Code is MIT; there is no separate text licence.
 
+## What it does
+
+| What | Detail |
+|---|---|
+| Encode / decode | whole-image and banded streams; palette and predictive routes; RGBA/alpha plane; trailing CRC32 |
+| Topology signature | structure features (colour count, flatness, edge density, periods, entropy, family) plus a weighted-Euclidean nearest over a library |
+| CLI | `sign` / `lib` / `query` / `encode` / `decode` / `bench` / `info` |
+| Two decoders | independent `standalone.py` and native `decode()` read the same bytes, asserted pixel for pixel |
+| Two backends | pure-Python reference, auditable; optional C backend producing the same bits |
+
 Thirty-second check — from the repository, since there is no PyPI release yet:
 
 ```bash
 pip install "hansu @ git+https://github.com/Antbox-lab/hansu"
 python -c "import hansu,numpy as np; d,r=hansu.encode(np.zeros((64,64,3),np.uint8)); print(len(d),'bytes for a blank 64x64 RGB')"
 ```
-
-## Two decoders, one stream
-
-`hansu/standalone.py` is written independently of the encoder. `hansu.decode()` and `hansu.decode_reference()` read the same bytes; the test suite asserts they agree pixel for pixel. The stream format is mirrored between `codec.py` and `standalone.py` rather than specified in a separate document — see Status.
 
 ## How small it gets
 
@@ -36,30 +42,17 @@ python -c "import hansu,numpy as np; d,r=hansu.encode(np.zeros((64,64,3),np.uint
 | circles | 426 |
 | noise16 | 116 761 |
 
-These are sizes, not wins: a comparison against WebP needs an encoder run on the same pixels, and that column is not in this README. `BENCHMARK.md` carries the comparison table as it was measured (2026-12-21, Pillow's WebP encoder, same pixels), states why the test images are not shipped, and says what each ratio does and does not mean. On 512² and 1024² graphics of the same family the margin against PNG on five-colour blocks grows to 2.2×–3.0× — a claim about this family only.
+These are sizes measured on this synthetic set, not a cross-format win — a comparison against WebP needs an encoder run on the same pixels. On 512² and 1024² graphics of the same family the margin against PNG on five-colour blocks grows to 2.2×–3.0× — a claim about this family only. The comparison tables against WebP live in [BENCHMARK.md](BENCHMARK.md) (2026-12-21, Pillow's WebP encoder, same pixels); the test images are not shipped, so that column cannot be re-derived here.
 
-## Not for
+## Sample results
 
-Measured boundaries. Do not use it outside them.
+Rate-distortion on 18 self-made synthetic UI samples (predictive route, own quality levels; PSNR is MSE-based; not a cross-format comparison):
 
-- **Photographs against WebP lossy**: 19× larger.
-- **Anti-aliased text against WebP lossless**: ~2× larger — grey ramps break index-plane prediction and the palette cannot pay for itself.
-- **1024² low-entropy images**: banded mode costs 8×20 B of header; a whole-image path would be smaller (a known trade-off, not a bug).
-- **Noise**: the worst case for this codec; `noise16` is 1.19× *larger* than WebP lossless at comparable settings, and the 0.84× once quoted for it compared PSNR 9.4 against lossless — not an equal-quality pair. The correction is in `CHANGELOG.md`.
+![Rate-distortion behaviour on 18 self-made UI samples: median overlaid on the per-sample curves, PSNR in dB on a byte-size log axis.](assets/rd-behavior.svg)
 
-The niche is narrow and real: flat graphics, icons, charts, UI, palette-like images.
+Original vs reconstructed on three synthetic families at near-lossless q1 (blocks 61.9 dB, icons 69.6 dB, grad 99.0 dB). The icons row still shows a few small element offsets after reconstruction.
 
-## Install
-
-No PyPI release yet — install from the repository. Python 3.10 or newer; the CI matrix runs 3.10 and 3.12:
-
-```bash
-pip install "hansu @ git+https://github.com/Antbox-lab/hansu"            # pure Python backend (slow, correct)
-pip install "hansu[test] @ git+https://github.com/Antbox-lab/hansu"      # plus pytest
-python -m hansu.build_c                                                  # optional: build the C backend
-```
-
-When the package is published to PyPI under the name `hansu`, both lines become the same one-line `pip install hansu`. Until then the git line is the one that works.
+![Original vs reconstructed near-lossless samples for blocks, icons and grad, each row labelled with its PSNR.](assets/sample-compare.png)
 
 ## Use
 
@@ -103,14 +96,9 @@ Distance is a weighted Euclidean metric over `[log2(colors)/16, flat_ratio, edge
 
 ![Topology signature pipeline: an image yields a structure signature and a 5-d vector, stored in a library and queried by weighted Euclidean distance.](assets/signature-index.svg)
 
-## Reproduce
+## Two decoders, one stream
 
-```bash
-pip install "hansu[test] @ git+https://github.com/Antbox-lab/hansu"
-pytest tests/ -q
-```
-
-The suite checks round-trip self-consistency and that the two decoders agree pixel for pixel. `hansu bench` produces a size table for any folder you give it; the comparison tables in `BENCHMARK.md` came from scripts written for that measurement, which are not shipped — `BENCHMARK.md` records the conditions instead.
+`hansu/standalone.py` is written independently of the encoder. `hansu.decode()` and `hansu.decode_reference()` read the same bytes; the test suite asserts they agree pixel for pixel. The stream format is mirrored between `codec.py` and `standalone.py` rather than specified in a separate document.
 
 ## Architecture
 
@@ -127,15 +115,26 @@ On a 4-core machine, the C backend encodes a 512² flat-graphic page in a few hu
 
 **Bit-exactness** is asserted between the two backends on one platform with one compiler (the machine these numbers were measured on) — round-trip agreement, not a cross-platform or cross-compiler guarantee.
 
-## Sample results
+## Install
 
-Rate-distortion on 18 self-made synthetic UI samples (predictive route, own quality levels; PSNR is MSE-based; not a cross-format comparison):
+No PyPI release yet — install from the repository. Python 3.10 or newer; the CI matrix runs 3.10 and 3.12:
 
-![Rate-distortion behaviour on 18 self-made UI samples: median overlaid on the per-sample curves, PSNR in dB on a byte-size log axis.](assets/rd-behavior.svg)
+```bash
+pip install "hansu @ git+https://github.com/Antbox-lab/hansu"            # pure Python backend (slow, correct)
+pip install "hansu[test] @ git+https://github.com/Antbox-lab/hansu"      # plus pytest
+python -m hansu.build_c                                                  # optional: build the C backend
+```
 
-Original vs reconstructed on three synthetic families at near-lossless q1 (blocks 61.9 dB, icons 69.6 dB, grad 99.0 dB). The icons row still shows a few small element offsets after reconstruction.
+When the package is published to PyPI under the name `hansu`, both lines become the same one-line `pip install hansu`. Until then the git line is the one that works.
 
-![Original vs reconstructed near-lossless samples for blocks, icons and grad, each row labelled with its PSNR.](assets/sample-compare.png)
+## Reproduce
+
+```bash
+pip install "hansu[test] @ git+https://github.com/Antbox-lab/hansu"
+pytest tests/ -q
+```
+
+The suite checks round-trip self-consistency and that the two decoders agree pixel for pixel. `hansu bench` produces a size table for any folder you give it; the comparison tables in `BENCHMARK.md` came from scripts written for that measurement, which are not shipped — `BENCHMARK.md` records the conditions instead.
 
 ## Param readout demo
 
@@ -146,6 +145,17 @@ Original vs reconstructed on three synthetic families at near-lossless q1 (block
 HS2 v5: reversible YCoCg-R, a per-channel 250-context arithmetic coder, palette and predictive routes, a banded variant, an alpha plane, and CRC32. The normative write-up is in preparation.
 
 ![Whole-image bitstream layout: fixed header fields followed by the body and a trailing CRC32.](assets/bitstream-layout.svg)
+
+## Scope and boundaries
+
+Measured boundaries. Do not use it outside them:
+
+- **Photographs against WebP lossy**: 19× larger.
+- **Anti-aliased text against WebP lossless**: ~2× larger — grey ramps break index-plane prediction and the palette cannot pay for itself.
+- **1024² low-entropy images**: banded mode costs 8×20 B of header; a whole-image path would be smaller (a known trade-off, not a bug).
+- **Noise**: the worst case for this codec; `noise16` is 1.19× *larger* than WebP lossless at comparable settings, and the 0.84× once quoted for it compared PSNR 9.4 against lossless — not an equal-quality pair. The correction is in [CHANGELOG.md](CHANGELOG.md).
+
+The niche is narrow and real: flat graphics, icons, charts, UI, palette-like images.
 
 ## Licence
 
